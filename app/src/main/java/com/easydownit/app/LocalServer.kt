@@ -10,7 +10,7 @@ import java.net.URLEncoder
 
 /**
  * Phone ke andar chalne wala chhota server (sirf 127.0.0.1).
- * Website ki files assets/web se deta hai aur wahi /api/* endpoints deta hai jo Flask server deta tha.
+  * Website ki files assets/web se deta hai aur wahi API endpoints deta hai jo Flask server deta tha.
  */
 class LocalServer(port: Int, private val assets: AssetManager) : NanoHTTPD("127.0.0.1", port) {
 
