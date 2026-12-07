@@ -32,8 +32,14 @@ jobs:
             -keyalg RSA -keysize 2048 -validity 10000 \
             -dname "CN=Android Debug,O=Android,C=US"
 
-      - name: Build release APKs
-        run: gradle assembleRelease --no-daemon --stacktrace
+            - name: Build release APKs
+        run: |
+          set -o pipefail
+          gradle assembleRelease --no-daemon --console=plain 2>&1 | tee build.log || {
+            echo "=========== ERRORS ==========="
+            grep -E "^e: |error:|What went wrong" -A2 build.log | head -80
+            exit 1
+          }
 
       - name: Collect APKs
         run: |
